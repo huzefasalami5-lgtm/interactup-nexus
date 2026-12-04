@@ -1,6 +1,15 @@
 import Link from "next/link";
 import { ArrowLeft, Compass } from "lucide-react";
 
+const QUICK_ROUTES = [
+  { href: "/programs", label: "Programs & Immersion" },
+  { href: "/nutrients", label: "Mind Nutrients" },
+  { href: "/events", label: "Summits & Events" },
+  { href: "/partners", label: "Colleges & Partners" },
+  { href: "/community", label: "Chapters & Arena" },
+  { href: "/about", label: "About NGO" },
+];
+
 export default function NotFound() {
   return (
     <div className="bg-nexus-grid flex min-h-screen items-center justify-center bg-[#FAF9F5] px-4 pt-20 text-slate-950 dark:bg-[#060913] dark:text-white">
@@ -12,9 +21,10 @@ export default function NotFound() {
           This Track Isn&apos;t on the Map
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-          Head back to the InteractUp Nexus Earth Globe or explore our University Immersion,
-          Mind Nutrients, Summits, and Spotlight Arena.
+          The URL path may have an extra character or typo. Jump straight back to the homepage
+          or pick any InteractUp Nexus destination below:
         </p>
+
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link
             href="/"
@@ -30,6 +40,18 @@ export default function NotFound() {
             <Compass className="h-4 w-4 text-amber-500" />
             Explore Programs
           </Link>
+        </div>
+
+        <div className="mt-6 flex flex-wrap justify-center gap-2 border-t border-slate-100 pt-5 dark:border-white/10">
+          {QUICK_ROUTES.map((r) => (
+            <Link
+              key={r.href}
+              href={r.href}
+              className="rounded-full border border-slate-200 bg-[#FAF9F5] px-3 py-1 text-[11px] font-semibold text-slate-700 transition hover:border-blue-500 hover:text-blue-700 dark:border-white/10 dark:bg-white/5 dark:text-slate-300"
+            >
+              {r.label}
+            </Link>
+          ))}
         </div>
       </div>
     </div>
