@@ -32,14 +32,14 @@ export function NexusConstellation() {
   const targetRotRef = useRef<{ x: number; y: number }>(
     rotationForLatLng(CHAPTER_HUBS[0].coordinates.lat, CHAPTER_HUBS[0].coordinates.lng)
   );
-  const targetCamZRef = useRef<number>(4.85);
+  const targetCamZRef = useRef<number>(5.1);
   const isDraggingRef = useRef<boolean>(false);
 
   useEffect(() => {
     selectedIdRef.current = selectedHub.id;
     const base = rotationForLatLng(selectedHub.coordinates.lat, selectedHub.coordinates.lng);
     targetRotRef.current = { x: base.x, y: base.y };
-    targetCamZRef.current = selectedHub.scope === "india" && viewMode === "india" ? 4.85 : 5.35;
+    targetCamZRef.current = selectedHub.scope === "india" && viewMode === "india" ? 5.1 : 5.45;
   }, [selectedHub, viewMode]);
 
   useEffect(() => {
@@ -50,9 +50,9 @@ export function NexusConstellation() {
     setViewMode(mode);
     if (mode === "india") {
       setSelectedHub(CHAPTER_HUBS[0]);
-      targetCamZRef.current = 4.85;
+      targetCamZRef.current = 5.1;
     } else {
-      targetCamZRef.current = 5.35;
+      targetCamZRef.current = 5.45;
     }
   };
 
@@ -86,17 +86,15 @@ export function NexusConstellation() {
       container.appendChild(renderer.domElement);
 
       const globeGroup = new THREE.Group();
-      globeGroup.rotation.order = "YXZ";
+      globeGroup.rotation.order = "XYZ";
       globeGroup.rotation.x = targetRotRef.current.x;
       globeGroup.rotation.y = targetRotRef.current.y;
       scene.add(globeGroup);
 
-      // 1. Deep Ocean Core Sphere
+      // 1. Deep Ocean Core Sphere (opaque so front continents/pins are never depth-occluded)
       const oceanGeo = new THREE.SphereGeometry(GLOBE_RADIUS - 0.015, 64, 64);
       const oceanMat = new THREE.MeshBasicMaterial({
-        color: 0x050d1e,
-        transparent: true,
-        opacity: 0.96,
+        color: 0x061024,
       });
       globeGroup.add(new THREE.Mesh(oceanGeo, oceanMat));
 
