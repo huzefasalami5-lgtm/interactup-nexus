@@ -32,15 +32,14 @@ export function NexusConstellation() {
   const targetRotRef = useRef<{ x: number; y: number }>(
     rotationForLatLng(CHAPTER_HUBS[0].coordinates.lat, CHAPTER_HUBS[0].coordinates.lng)
   );
-  const targetCamZRef = useRef<number>(4.35);
+  const targetCamZRef = useRef<number>(4.85);
   const isDraggingRef = useRef<boolean>(false);
 
   useEffect(() => {
     selectedIdRef.current = selectedHub.id;
     const base = rotationForLatLng(selectedHub.coordinates.lat, selectedHub.coordinates.lng);
-    // Offset slightly upward so hub sits cleanly in upper-middle frame above corner HUD
-    targetRotRef.current = { x: base.x - 0.08, y: base.y };
-    targetCamZRef.current = selectedHub.scope === "india" && viewMode === "india" ? 4.2 : 5.25;
+    targetRotRef.current = { x: base.x, y: base.y };
+    targetCamZRef.current = selectedHub.scope === "india" && viewMode === "india" ? 4.85 : 5.35;
   }, [selectedHub, viewMode]);
 
   useEffect(() => {
@@ -51,9 +50,9 @@ export function NexusConstellation() {
     setViewMode(mode);
     if (mode === "india") {
       setSelectedHub(CHAPTER_HUBS[0]);
-      targetCamZRef.current = 4.2;
+      targetCamZRef.current = 4.85;
     } else {
-      targetCamZRef.current = 5.3;
+      targetCamZRef.current = 5.35;
     }
   };
 
@@ -87,6 +86,7 @@ export function NexusConstellation() {
       container.appendChild(renderer.domElement);
 
       const globeGroup = new THREE.Group();
+      globeGroup.rotation.order = "YXZ";
       globeGroup.rotation.x = targetRotRef.current.x;
       globeGroup.rotation.y = targetRotRef.current.y;
       scene.add(globeGroup);

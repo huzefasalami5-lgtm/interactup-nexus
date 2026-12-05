@@ -56,13 +56,13 @@ export function Navbar() {
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           {/* Brand */}
-          <Link href="/" className="group flex items-center gap-2.5">
-            <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 via-indigo-600 to-amber-500 p-[1px] shadow-md shadow-blue-500/20">
+          <Link href="/" className="group flex shrink-0 items-center gap-2.5">
+            <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 via-indigo-600 to-amber-500 p-[1px] shadow-md shadow-blue-500/20">
               <div className="flex h-full w-full items-center justify-center rounded-[11px] bg-slate-950 font-display text-sm font-extrabold text-white">
                 IU
               </div>
             </div>
-            <div>
+            <div className="flex items-center whitespace-nowrap">
               <span className="font-display text-lg font-bold tracking-tight text-slate-950 dark:text-white">
                 Interact<span className="text-blue-600 dark:text-blue-400">Up</span>
               </span>
@@ -73,14 +73,14 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden items-center gap-1 rounded-full border border-slate-200/90 bg-white/80 px-2 py-1.5 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-white/[0.04] lg:flex">
+          <nav className="hidden items-center gap-0.5 rounded-full border border-slate-200/90 bg-white/80 px-1.5 py-1 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-white/[0.04] lg:flex">
             {NAV_LINKS.map((link) => {
               const active = pathname === link.href;
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                  className={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold transition ${
                     active
                       ? "bg-blue-600 text-white shadow-sm shadow-blue-500/30"
                       : "text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
@@ -93,18 +93,18 @@ export function Navbar() {
           </nav>
 
           {/* Right Utilities */}
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5">
             <JudgeTour />
 
             {/* Desktop Quick Jump */}
             <button
               type="button"
               onClick={() => setPaletteOpen(true)}
-              className="hidden items-center gap-2 rounded-full border border-slate-200 bg-white/90 px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm transition hover:border-slate-300 hover:text-slate-950 dark:border-white/15 dark:bg-white/5 dark:text-slate-300 dark:hover:border-white/30 dark:hover:text-white md:inline-flex"
+              className="hidden items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-200 bg-white/90 px-2.5 py-1.5 text-xs font-medium text-slate-700 shadow-sm transition hover:border-slate-300 hover:text-slate-950 dark:border-white/15 dark:bg-white/5 dark:text-slate-300 dark:hover:border-white/30 dark:hover:text-white md:inline-flex"
               title="Open Command Palette"
             >
               <Command className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
-              <span>Quick Jump</span>
+              <span className="hidden xl:inline">Search</span>
               <kbd className="rounded bg-slate-100 px-1.5 py-0.5 font-mono-code text-[10px] text-slate-600 dark:bg-white/10 dark:text-slate-300">
                 Ctrl K
               </kbd>
@@ -140,7 +140,7 @@ export function Navbar() {
                   subtitle: "Students, Colleges, Partners & Campus Chapters",
                 })
               }
-              className="hidden items-center gap-1.5 rounded-full bg-slate-950 px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-blue-600 dark:bg-white dark:text-slate-950 dark:hover:bg-blue-50 sm:inline-flex"
+              className="hidden items-center gap-1.5 whitespace-nowrap rounded-full bg-slate-950 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-blue-600 dark:bg-white dark:text-slate-950 dark:hover:bg-blue-50 sm:inline-flex"
             >
               <Sparkles className="h-3.5 w-3.5 text-amber-400 dark:text-blue-600" />
               <span>Get Involved</span>

@@ -38,6 +38,8 @@ export function ImmersionBuilder() {
     setSelectedDays(days);
     if (selectedModuleIds.length > maxModules) {
       setSelectedModuleIds(selectedModuleIds.slice(0, maxModules));
+    } else if (days === 7 && selectedModuleIds.length < IMMERSION_MODULES.length) {
+      setSelectedModuleIds(IMMERSION_MODULES.map((m) => m.id));
     }
   };
 

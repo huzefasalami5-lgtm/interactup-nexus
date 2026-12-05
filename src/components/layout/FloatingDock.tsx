@@ -29,19 +29,19 @@ export function FloatingDock() {
   if (!visible) return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-5 z-30 flex justify-center px-4 pointer-events-none">
+    <div className="pointer-events-none fixed right-3 top-1/2 z-30 hidden -translate-y-1/2 xl:flex">
       <nav
         aria-label="Section quick jump dock"
-        className="pointer-events-auto flex items-center gap-1 rounded-full border border-slate-200/90 bg-white/90 px-2 py-1.5 shadow-xl shadow-slate-900/10 backdrop-blur-xl dark:border-white/15 dark:bg-[#0B1222]/90 dark:shadow-black/40"
+        className="pointer-events-auto flex flex-col items-center gap-1.5 rounded-2xl border border-slate-200/90 bg-white/90 p-1.5 shadow-xl shadow-slate-900/10 backdrop-blur-xl dark:border-white/15 dark:bg-[#0B1222]/90 dark:shadow-black/40"
       >
         {DOCK_ITEMS.map((item) => (
           <Link
             key={item.href}
             href={item.href}
-            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-bold text-slate-700 transition hover:bg-blue-600 hover:text-white dark:text-slate-200 dark:hover:bg-blue-600"
+            title={item.label}
+            className="group flex h-9 w-9 items-center justify-center rounded-xl text-slate-600 transition hover:bg-blue-600 hover:text-white dark:text-slate-300 dark:hover:bg-blue-600"
           >
             {item.icon}
-            <span className="hidden sm:inline">{item.label}</span>
           </Link>
         ))}
       </nav>

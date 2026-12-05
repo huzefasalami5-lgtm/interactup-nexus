@@ -76,11 +76,11 @@ export function JudgeTour() {
           setOpen(true);
           goToStop(0);
         }}
-        className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/50 bg-amber-50 px-3 py-1.5 text-[11px] font-bold text-amber-900 shadow-sm transition hover:bg-amber-100 dark:border-amber-400/35 dark:bg-amber-500/15 dark:text-amber-300 dark:hover:bg-amber-500/25"
+        className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-amber-400/50 bg-amber-50 px-3 py-1.5 text-[11px] font-bold text-amber-900 shadow-sm transition hover:bg-amber-100 dark:border-amber-400/35 dark:bg-amber-500/15 dark:text-amber-300 dark:hover:bg-amber-500/25"
         title="Guided 60-Second Showcase Tour"
       >
-        <Sparkles className="h-3.5 w-3.5 text-amber-500" />
-        <span className="hidden xl:inline">60s Showcase Tour</span>
+        <Sparkles className="h-3.5 w-3.5 shrink-0 text-amber-500" />
+        <span className="hidden xl:inline">60s Tour</span>
         <span className="xl:hidden">Tour</span>
       </button>
 
