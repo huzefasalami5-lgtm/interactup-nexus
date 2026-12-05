@@ -34,3 +34,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# submission & media artifacts (hosted separately on Drive / Unstop)
+*.docx
+*.pdf
+WALKTHROUGH_SCRIPT.md
+/screenshots/
+/walkthrough/
